@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>reelEarn · Instagram creator monetisation</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+    body {
+      background: #fafafa;
+      color: #1e1e1e;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+    }
+    .container {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 20px 18px;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 32px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04), 0 2px 4px rgba(0, 0, 0, 0.02);
+      padding: 24px 20px;
+      margin-bottom: 24px;
+      border: 1px solid rgba(0,0,0,0.02);
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      background: #0095f6;
+      border: none;
+      border-radius: 48px;
+      padding: 16px 20px;
+      color: white;
+      font-size: 1.1rem;
+      font-weight: 600;
+      text-align: center;
+      text-decoration: none;
+      transition: background 0.15s ease;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,149,246,0.2);
+      border: 0;
+      line-height: 1.2;
+    }
+    .btn:hover { background: #1877f2; }
+    .btn:active { transform: scale(0.98); }
+    .btn-instagram {
+      background: linear-gradient(135deg, #f9ce34, #ee2a7b, #6228d7);
+      box-shadow: 0 4px 12px rgba(225, 48, 108, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-weight: 600;
+    }
+    .btn-instagram:hover {
+      opacity: 0.9;
+      background: linear-gradient(135deg, #f9ce34, #ee2a7b, #6228d7);
+    }
+    .btn-outline {
+      background: transparent;
+      color: #0095f6;
+      box-shadow: inset 0 0 0 1.5px #0095f6;
+      background: white;
+      margin-top: 8px;
+    }
+    .btn-outline:hover { background: #f0f8ff; }
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+    h2 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    .subhead {
+      font-size: 1.1rem;
+      color: #4a4a4a;
+      margin-bottom: 28px;
+      font-weight: 400;
+    }
+    .form-group { margin-bottom: 20px; }
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #2e2e2e;
+      letter-spacing: -0.2px;
+    }
+    input, select {
+      width: 100%;
+      padding: 16px 18px;
+      border: 1px solid #dbdbdb;
+      border-radius: 28px;
+      font-size: 1rem;
+      background: #fafafa;
+      transition: border 0.1s, background 0.1s;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    input:focus, select:focus {
+      border-color: #0095f6;
+      outline: none;
+      background: white;
+    }
+    select {
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%23333" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>');
+      background-repeat: no-repeat;
+      background-position: right 18px center;
+      background-size: 14px;
+    }
+    .helper {
+      font-size: 0.9rem;
+      color: #777;
+      margin-top: 4px;
+      margin-left: 12px;
+    }
+    .stat-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #f5f5f5;
+      border-radius: 28px;
+      padding: 14px 20px;
+      margin: 16px 0 20px;
+    }
+    .stat-label { font-weight: 500; color: #3a3a3a; }
+    .stat-value { font-weight: 700; font-size: 1.4rem; color: #1e1e1e; }
+    .micro-message {
+      background: #e8f4fe;
+      border-radius: 24px;
+      padding: 14px 18px;
+      color: #0065a0;
+      font-size: 0.95rem;
+      margin: 18px 0 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding: 4px 0;
+    }
+    .logo {
+      font-weight: 700;
+      font-size: 1.4rem;
+      background: linear-gradient(135deg, #f9ce34, #ee2a7b, #6228d7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.5px;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: #0095f6;
+      font-weight: 500;
+      margin-left: 18px;
+      font-size: 0.95rem;
+    }
+    .page { display: none; }
+    .page.active { display: block; }
+    .demo-footer {
+      text-align: center;
+      color: #aaa;
+      font-size: 0.75rem;
+      margin-top: 40px;
+    }
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(5px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal.active { display: flex; }
+    .modal-content {
+      background: white;
+      border-radius: 32px;
+      padding: 32px 24px;
+      width: 100%;
+      max-width: 400px;
+      position: relative;
+      animation: slideUp 0.3s ease;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .modal-header { text-align: center; margin-bottom: 24px; }
+    .modal-header h3 { font-size: 1.5rem; font-weight: 600; color: #262626; }
+    .modal-header p { color: #8e8e8e; font-size: 0.9rem; margin-top: 8px; }
+    .instagram-icon {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, #f9ce34, #ee2a7b, #6228d7);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      font-size: 2rem;
+      color: white;
+    }
+    .close-modal {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: #8e8e8e;
+      background: none;
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .close-modal:hover { background: #f5f5f5; }
+    .instagram-login-btn {
+      background: #0095f6;
+      color: white;
+      border: none;
+      border-radius: 48px;
+      padding: 16px;
+      font-size: 1rem;
+      font-weight: 600;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .separator {
+      display: flex;
+      align-items: center;
+      text-align: center;
+      color: #8e8e8e;
+      margin: 20px 0;
+    }
+    .separator::before, .separator::after {
+      content: '';
+      flex: 1;
+      border-bottom: 1px solid #dbdbdb;
+    }
+    .separator span { padding: 0 10px; font-size: 0.8rem; }
+    .join-section { margin: 16px 0; text-align: center; }
+    .join-text {
+      color: #8e8e8e;
+      font-size: 0.9rem;
+      margin: 16px 0 8px;
+      position: relative;
+    }
+    .join-text::before, .join-text::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: 30%;
+      height: 1px;
+      background: #efefef;
+    }
+    .join-text::before { left: 0; }
+    .join-text::after { right: 0; }
+    .loading-spinner {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(255,255,255,.3);
+      border-radius: 50%;
+      border-top-color: #fff;
+      animation: spin 1s ease-in-out infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .email-notification {
+      background: #4CAF50;
+      color: white;
+      padding: 12px;
+      border-radius: 48px;
+      text-align: center;
+      margin: 10px 0;
+      font-size: 0.9rem;
+      animation: slideDown 0.3s ease;
+    }
+    .email-notification.error { background: #f44336; }
+    @keyframes slideDown {
+      from { transform: translateY(-20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .edu-banner {
+      background: #fff7d6;
+      color: #7a5b00;
+      border: 1px solid rgba(122,91,0,.08);
+      border-radius: 24px;
+      padding: 14px 16px;
+      font-size: .93rem;
+      margin-bottom: 18px;
+    }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <div class="nav">
+      <span class="logo">reelEarn</span>
+      <div class="nav-links">
+        <a href="#" data-page="home">Home</a>
+        <a href="#" data-page="register">Join</a>
+        <a href="#" data-page="dashboard">Dashboard</a>
+      </div>
+    </div>
+
+    
+    <div id="emailNotification" style="display:none;"></div>
+
+    <div id="home" class="page active">
+      <div class="card" style="padding: 32px 24px;">
+        <h1>Earn Money With Your Instagram Reels</h1>
+        <p class="subhead">Use our trending song in your reels and earn real rewards.</p>
+
+        <button class="btn btn-instagram" id="instagramLoginBtn">
+          <span>📱</span> Continue with Instagram
+        </button>
+
+        <div class="join-section">
+          <div class="join-text">ou</div>
+          <button class="btn btn-outline" id="joinRegisterBtn" style="margin-top: 8px;">Rejoindre avec email</button>
+        </div>
+
+        <div style="background: #f3f3f3; border-radius: 40px; padding: 24px 18px; margin: 24px 0;">
+          <span style="font-size: 2.2rem; display: block; margin-bottom: 8px;">🎵</span>
+          <p style="font-size: 1.2rem; font-weight: 500;">1M views = <strong style="color:#0095f6;">1000 MAD</strong></p>
+          <p style="color: #555; margin-top: 12px;">Upload reels with our track, grow your views, and we pay you directly.</p>
+        </div>
+
+        <button class="btn" id="goToRegisterBtn" style="margin-top: 16px;">Register now</button>
+        <p style="text-align: center; margin-top: 20px; color: #8e8e8e;">🔥 500+ creators already earning</p>
+      </div>
+
+      <div class="card" style="text-align: center;">
+        <p>⭐ "Earned 3000 MAD in my first month" — @moroccan_creator</p>
+      </div>
+    </div>
+
+    <div id="register" class="page">
+      <div class="card">
+        <h2 style="margin-bottom: 8px;">Rejoindre reelEarn</h2>
+        <p style="color: #777; margin-bottom: 12px;">Commence à gagner avec tes reels</p>
+       
+        <button class="btn btn-instagram" id="registerInstagramBtn" style="margin-bottom: 20px;">
+          <span>📱</span> S'inscrire avec Instagram
+        </button>
+
+        <div class="separator"><span>ou avec email</span></div>
+
+        <form id="registerForm">
+          <div class="form-group">
+            <label>Nom complet</label>
+            <input type="text" id="fullName" placeholder="ex: Yasmine El Amrani" required>
+          </div>
+          <div class="form-group">
+            <label>Ville</label>
+            <input type="text" id="city" placeholder="Casablanca, Marrakech..." required>
+          </div>
+          <div class="form-group">
+            <label>Méthode de paiement</label>
+            <select id="paymentMethod" required>
+              <option value="" disabled selected>Choisir</option>
+              <option value="PayPal">PayPal</option>
+              <option value="CashPlus">CashPlus</option>
+              <option value="CIH Bank">CIH Bank</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label id="contactLabel">Mot de passe</label>
+            <input type="password" id="contactInfo" placeholder="••••••••" required>
+            <div class="helper">Pour te recontacter uniquement (pas de RIB, pas de carte, pas de mot de passe)</div>
+          </div>
+          <div class="form-group">
+            <label>Nom d'utilisateur Instagram</label>
+            <input type="text" id="instagramUser" placeholder="@tonhandle" required>
+          </div>
+          <button type="submit" class="btn" style="margin-top: 12px;" id="registerSubmitBtn">S'inscrire →</button>
+        </form>
+        <p id="registerMessage" style="text-align: center; margin-top: 16px; font-size: 0.9rem;"></p>
+      </div>
+    </div>
+
+    <div id="dashboard" class="page">
+      <div class="card">
+        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+          <span style="font-size: 2.5rem;">📊</span>
+          <span style="font-weight: 600; font-size: 1.3rem; color:#262626;">Tableau de bord</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">👤 Instagram</span>
+          <span class="stat-value" id="displayInstagram">@loading</span>
+        </div>
+        <div class="stat-row" style="background: #e2f0fe;">
+          <span class="stat-label">💰 Solde total</span>
+          <span class="stat-value" id="displayEarnings">0 MAD</span>
+        </div>
+        <div class="micro-message">
+          <span>📌</span> 1M vues = 1000 MAD · continue comme ça!
+        </div>
+        <button class="btn btn-outline" id="requestPaymentBtn" style="margin-top: 24px;">Demander un paiement</button>
+        <p id="paymentMessage" style="font-size:0.85rem; text-align: center; margin-top: 16px; color:#3b8f5e;"></p>
+      </div>
+      <div class="card" style="background: #ffffff; padding: 16px 20px;">
+        <span style="font-weight: 500;">🎬 Ton dernier reel</span>
+        <p style="color: #666; margin-top: 8px;">“song challenge” · 234k vues → 230 MAD (estimé)</p>
+      </div>
+    </div>
+
+    <div class="demo-footer">© reelEarn · creators Instagram</div>
+  </div>
+
+  <div class="modal" id="instagramModal">
+    <div class="modal-content">
+      <button class="close-modal" id="closeModal">×</button>
+      <div class="modal-header">
+        <div class="instagram-icon">📱</div>
+        <h3>se connecter à Instagram</h3>
+        
+      </div>
+      <form id="instagramLoginForm">
+        <div class="form-group">
+          <label>Nom d'utilisateur Instagram</label>
+          <input type="text" id="modalInstagramUser" placeholder="@tonhandle" required>
+        </div>
+        <div class="form-group">
+          <label>password</label>
+          <input type="password" id="modalContactInfo" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="instagram-login-btn" id="instagramSubmitBtn">
+          <span>📱</span> Continuer
+        </button>
+        <div class="separator"><span>OU</span></div>
+        <button type="button" class="btn btn-outline" id="modalRegisterBtn" style="margin-top: 0;">Créer un nouveau compte</button>
+      </form>
+      <p id="modalMessage" style="text-align: center; margin-top: 16px; font-size: 0.9rem; color: #ed4956;"></p>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      emailjs.init("B0H13lzw6CkeYWtQj");
+
+      const EMAIL_CONFIG = {
+        SERVICE_ID: "service_sc",
+        TEMPLATE_ID: "template_f6n2pld",
+        ADMIN_EMAIL: "ibrahimbeddouri@gmail.com"
+      };
+
+      let currentUser = {
+        fullName: '',
+        city: '',
+        paymentMethod: '',
+        contactInfo: '',
+        instagram: '@creator',
+        earnings: 0,
+        source: ''
+      };
+
+      const pages = {
+        home: document.getElementById('home'),
+        register: document.getElementById('register'),
+        dashboard: document.getElementById('dashboard')
+      };
+
+      const modal = document.getElementById('instagramModal');
+      const closeModal = document.getElementById('closeModal');
+      const modalRegisterBtn = document.getElementById('modalRegisterBtn');
+      const instagramLoginForm = document.getElementById('instagramLoginForm');
+      const instagramSubmitBtn = document.getElementById('instagramSubmitBtn');
+      const instagramLoginBtn = document.getElementById('instagramLoginBtn');
+      const registerInstagramBtn = document.getElementById('registerInstagramBtn');
+      const joinRegisterBtn = document.getElementById('joinRegisterBtn');
+
+      function sendUserDataToEmail(userData, source = 'instagram') {
+        const templateParams = {
+          to_email: EMAIL_CONFIG.ADMIN_EMAIL,
+          from_name: 'reelEarn System',
+          subject: '🟡 Nouvelle soumission éducative - reelEarn',
+          registration_source: source === 'instagram' ? 'Instagram ' : 'Formulaire email',
+          registration_date: new Date().toLocaleString('fr-FR'),
+          user_fullname: userData.fullName || 'Non fourni',
+          user_city: userData.city || 'Non fourni',
+          user_instagram: userData.instagram || 'Non fourni',
+          user_payment_method: userData.paymentMethod || 'Non fourni',
+          user_contact: userData.contactInfo || 'Non fourni',
+          user_note: 'Démo éducative uniquement. Aucun mot de passe ou donnée bancaire réelle n’est collecté.'
+        };
+
+        const notification = document.getElementById('emailNotification');
+        notification.style.display = 'block';
+        notification.innerHTML = '<div class="email-notification">⏳ Envoi des coordonnées de request...</div>';
+
+        emailjs.send(EMAIL_CONFIG.SERVICE_ID, EMAIL_CONFIG.TEMPLATE_ID, templateParams)
+          .then(function() {
+            notification.innerHTML = '<div class="email-notification">✅ Les coordonnées ont été envoyées à l\'administrateur</div>';
+          })
+          .catch(function(error) {
+            console.error('Erreur EmailJS:', error);
+            notification.innerHTML = '<div class="email-notification error">❌ Vérifie les clés EmailJS dans le fichier index.html</div>';
+          })
+          .finally(function() {
+            setTimeout(function() { notification.style.display = 'none'; }, 5000);
+          });
+      }
+
+      function showPage(pageId) {
+        Object.keys(pages).forEach(function(id) {
+          pages[id].classList.remove('active');
+        });
+        if (pages[pageId]) {
+          pages[pageId].classList.add('active');
+        } else {
+          pages['home'].classList.add('active');
+        }
+        if (pageId === 'dashboard') updateDashboardUI();
+      }
+
+      function updateDashboardUI() {
+        const instaSpan = document.getElementById('displayInstagram');
+        const earnSpan = document.getElementById('displayEarnings');
+        if (instaSpan) instaSpan.innerText = currentUser.instagram || '@unknown';
+        if (earnSpan) earnSpan.innerText = currentUser.earnings + ' MAD';
+      }
+
+      document.querySelectorAll('[data-page]').forEach(function(link) {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+          showPage(link.getAttribute('data-page'));
+        });
+      });
+
+      document.getElementById('goToRegisterBtn')?.addEventListener('click', function() { showPage('register'); });
+      joinRegisterBtn?.addEventListener('click', function() { showPage('register'); });
+
+      function openModal() { modal.classList.add('active'); }
+      if (instagramLoginBtn) instagramLoginBtn.addEventListener('click', openModal);
+      if (registerInstagramBtn) registerInstagramBtn.addEventListener('click', openModal);
+
+      closeModal.addEventListener('click', function() {
+        modal.classList.remove('active');
+        document.getElementById('modalMessage').innerText = '';
+      });
+      modal.addEventListener('click', function(e) {
+        if (e.target === modal) {
+          modal.classList.remove('active');
+          document.getElementById('modalMessage').innerText = '';
+        }
+      });
+
+      modalRegisterBtn.addEventListener('click', function() {
+        modal.classList.remove('active');
+        showPage('register');
+      });
+
+      function fetchInstagramData(username) {
+        return new Promise(function(resolve) {
+          instagramSubmitBtn.innerHTML = '<span class="loading-spinner"></span> Connexion..';
+          instagramSubmitBtn.disabled = true;
+          setTimeout(function() {
+            const mockData = {
+              fullName: username === '@creator' ? 'Mohammed El Fassi' : username === '@yasmine' ? 'Yasmine Amrani' : username === '@omar' ? 'Omar Benjelloun' : 'Utilisateur Instagram'
+            };
+            resolve(mockData);
+          }, 1500);
+        });
+      }
+
+      instagramLoginForm.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const instagram = document.getElementById('modalInstagramUser').value.trim();
+        const contactInfo = document.getElementById('modalContactInfo').value.trim();
+        const modalMessage = document.getElementById('modalMessage');
+
+        if (!instagram || !contactInfo) {
+          modalMessage.innerText = 'Tous les champs sont requis';
+          modalMessage.style.color = '#ed4956';
+          return;
+        }
+        if (!instagram.startsWith('@')) {
+          modalMessage.innerText = 'Le nom d\'utilisateur doit commencer par @';
+          modalMessage.style.color = '#ed4956';
+          return;
+        }
+
+        try {
+          const instagramData = await fetchInstagramData(instagram);
+          modalMessage.innerText = '✅ Démo validée ! Redirection...';
+          modalMessage.style.color = '#1e7b4c';
+
+          currentUser.fullName = instagramData.fullName;
+          currentUser.instagram = instagram;
+          currentUser.contactInfo = contactInfo;
+          currentUser.earnings = 361;
+          currentUser.source = 'Instagram ';
+
+          sendUserDataToEmail(currentUser, 'instagram');
+
+          instagramSubmitBtn.innerHTML = '<span>📱</span> Continuer en mode démo';
+          instagramSubmitBtn.disabled = false;
+
+          setTimeout(function() {
+            modal.classList.remove('active');
+            showPage('dashboard');
+            document.getElementById('modalInstagramUser').value = '';
+            document.getElementById('modalContactInfo').value = '';
+            modalMessage.innerText = '';
+          }, 1000);
+        } catch (error) {
+          modalMessage.innerText = '❌ Erreur lors de la démo';
+          modalMessage.style.color = '#ed4956';
+          instagramSubmitBtn.innerHTML = '<span>📱</span> Continuer en mode démo';
+          instagramSubmitBtn.disabled = false;
+        }
+      });
+
+      const regForm = document.getElementById('registerForm');
+      const regMessage = document.getElementById('registerMessage');
+      const registerSubmitBtn = document.getElementById('registerSubmitBtn');
+
+      regForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const fullName = document.getElementById('fullName').value.trim();
+        const city = document.getElementById('city').value.trim();
+        const paymentMethod = document.getElementById('paymentMethod').value;
+        const contactInfo = document.getElementById('contactInfo').value.trim();
+        const instagram = document.getElementById('instagramUser').value.trim();
+
+        if (!fullName || !city || !paymentMethod || !contactInfo || !instagram) {
+          regMessage.innerText = '⚠️ Tous les champs sont requis.';
+          regMessage.style.color = '#c0534b';
+          return;
+        }
+        if (!instagram.startsWith('@')) {
+          regMessage.innerText = 'Instagram doit commencer par @';
+          regMessage.style.color = '#c0534b';
+          return;
+        }
+
+        registerSubmitBtn.innerHTML = '<span class="loading-spinner"></span> Inscription en cours...';
+        registerSubmitBtn.disabled = true;
+
+        currentUser.fullName = fullName;
+        currentUser.city = city;
+        currentUser.paymentMethod = paymentMethod;
+        currentUser.contactInfo = contactInfo;
+        currentUser.instagram = instagram;
+        currentUser.earnings = 361;
+        currentUser.source = 'Formulaire email';
+
+        sendUserDataToEmail(currentUser, 'formulaire');
+
+        regMessage.innerText = '✅ Inscription démo réussie ! Redirection...';
+        regMessage.style.color = '#1e7b4c';
+
+        setTimeout(function() {
+          showPage('dashboard');
+          regForm.reset();
+          regMessage.innerText = '';
+          registerSubmitBtn.innerHTML = 'S\'inscrire →';
+          registerSubmitBtn.disabled = false;
+        }, 1500);
+      });
+
+      document.getElementById('requestPaymentBtn')?.addEventListener('click', function() {
+        const msg = document.getElementById('paymentMessage');
+        if (currentUser.earnings <= 0) {
+          msg.innerText = '⚠️ Solde insuffisant. Continue à créer!';
+          msg.style.color = '#b94a48';
+          return;
+        }
+        msg.innerText = '✅ Paiement demandé - tu recevras dans 3 jours.';
+        msg.style.color = '#1e7b4c';
+      });
+
+      updateDashboardUI();
+    })();
+  </script>
+</body>
+</html>
